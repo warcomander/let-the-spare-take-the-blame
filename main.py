@@ -40,8 +40,19 @@ def validate(entry: str) -> str:
         raise ValueError("entry must be exactly one sentence")
     if "guests" not in entry or "spare" not in entry:
         raise ValueError("entry lost its concrete everyday details")
+    # The excuse itself must stay explicit: the keys locked themselves
+    # in, in their own first-person-plural voice.
+    if "we locked ourselves in" not in entry:
+        raise ValueError("entry lost the keys locking themselves in")
     if not entry.endswith("let the spare take the blame."):
         raise ValueError("entry lost its final blame reversal")
+    # Order is the joke: public grievance first, lock-in second, and
+    # the spare taking the blame only at the very end.
+    beats = ('"the reason we\'re late,"', "we locked ourselves in",
+             "let the spare take the blame.")
+    positions = [entry.index(beat) for beat in beats]
+    if positions != sorted(positions):
+        raise ValueError("entry beats are out of order")
     return entry
 
 
